@@ -211,6 +211,13 @@ def test_dict_outputs_are_reduced_to_urls() -> None:
     assert spec.generate_image("x") == "https://cdn/a.png\nhttps://cdn/b.png"
 
 
+def test_dict_output_with_other_fields_is_kept_whole() -> None:
+    spec, _ = make_spec(
+        run_result={"outputs": [{"url": "https://cdn/a.mp4", "duration": 5}]}
+    )
+    assert spec.generate_image("x") == '{"url": "https://cdn/a.mp4", "duration": 5}'
+
+
 def test_non_url_output_falls_back_to_json() -> None:
     spec, _ = make_spec(run_result={"outputs": [{"text": "hello"}]})
     assert spec.generate_image("x") == '{"text": "hello"}'

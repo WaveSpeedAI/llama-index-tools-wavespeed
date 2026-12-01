@@ -110,7 +110,8 @@ class WaveSpeedToolSpec(BaseToolSpec):
         """Render one platform output as a line an LLM can use."""
         if isinstance(output, str):
             return output
-        if isinstance(output, dict):
+        if isinstance(output, dict) and len(output) == 1:
+            # Only a bare {"url": ...} is a file link; richer objects stay whole.
             url = output.get("url")
             if isinstance(url, str):
                 return url
